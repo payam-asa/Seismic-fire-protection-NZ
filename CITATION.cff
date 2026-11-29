@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "Seismic-hazard-consistent reliability of fire protection systems in New Zealand buildings (prototype)"
-version: "0.1.0"
+version: "0.2.0"
 date-released: "2026-11-29"
 license: MIT
 repository-code: "https://github.com/payam-asa/Seismic-fire-protection-NZ"

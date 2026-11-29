@@ -6,6 +6,8 @@ the annual probability that a building's fire protection is impaired by
 earthquake shaking:
 
   * sprinkler water supply  -> on-ground steel tank, HAZUS fragility (PGA)
+  * sprinkler piping        -> system fragility on peak floor acceleration
+                               (Soroushian et al. 2014), PFA from PGA
   * passive fire protection -> plasterboard fire-rated walls, fragility on
                                inter-storey drift fitted to BRANZ SR304 tests
 
@@ -114,6 +116,39 @@ def fit_pfp_fragility(threshold_ratio=0.6, beta_fixed=None):
     return med, beta, pd.DataFrame({"drift": d, "impaired": y})
 
 
+# Sprinkler piping SYSTEM fragility on peak floor acceleration (PFA, g), (median, beta).
+# Soroushian et al. (2014) MCEER-14-0002, Tables 6-1 and 6-5, "All components" rows.
+# 'extensive' = first significant leakage of pipe joints (system = series of components).
+# case1 = benchmark wet system with solid braces; case5 = weakest case in the report.
+SOROUSHIAN_PIPING = {
+    "case1": {"slight": (0.47, 0.39), "moderate": (0.94, 0.39), "extensive": (1.26, 0.39)},
+    "case5": {"slight": (0.18, 0.59), "moderate": (0.36, 0.59), "extensive": (0.55, 0.58)},
+}
+
+
+def piping_fragility_on_pga(pga_g, med_pfa, beta_cap, pfa_amp=2.0, beta_demand=0.4):
+    """Sprinkler piping fragility expressed on PGA.
+
+    PFA = pfa_amp x PGA (simple height amplification; ASCE 7-type factor 1 + 2z/h,
+    so 2.0 represents mid-height and 3.0 the roof). Demand uncertainty beta_demand.
+    """
+    beta_tot = np.hypot(beta_cap, beta_demand)
+    return lognormal_cdf(pga_g, med_pfa / pfa_amp, beta_tot)
+
+
+# --------------------------------------------------------------------------
+# 2b. Combining components: bounds on dependence
+# --------------------------------------------------------------------------
+def p_or(p1, p2, correlated=False):
+    """P(at least one fails). Independent, or fully correlated (comonotonic) bound."""
+    return np.maximum(p1, p2) if correlated else 1 - (1 - p1) * (1 - p2)
+
+
+def p_and(p1, p2, correlated=False):
+    """P(both fail). Independent, or fully correlated (comonotonic) bound."""
+    return np.minimum(p1, p2) if correlated else p1 * p2
+
+
 # --------------------------------------------------------------------------
 # 3. Demand model: SA(T1) -> peak inter-storey drift (simplified, first mode)
 # --------------------------------------------------------------------------
@@ -128,12 +163,12 @@ def sa_to_drift(sa_g, T1, n_storeys, storey_h=3.6, gamma1=1.3, kappa=1.5):
     return kappa * gamma1 * sd / (n_storeys * storey_h)
 
 
-def pfp_fragility_on_sa(sa_g, T1, n_storeys, med_drift, beta_cap, beta_demand=0.4):
+def pfp_fragility_on_sa(sa_g, T1, n_storeys, med_drift, beta_cap, beta_demand=0.4, kappa=1.5):
     """Fragility of fire-rated walls expressed directly on SA(T1).
 
     Combines capacity (drift) and demand (drift|SA) uncertainty: beta_tot = sqrt(bc^2 + bd^2).
     """
-    sa_med = med_drift / sa_to_drift(1.0, T1, n_storeys)  # SA giving median drift
+    sa_med = med_drift / sa_to_drift(1.0, T1, n_storeys, kappa=kappa)  # SA giving median drift
     beta_tot = np.hypot(beta_cap, beta_demand)
     return lognormal_cdf(sa_g, sa_med, beta_tot), sa_med, beta_tot
 
