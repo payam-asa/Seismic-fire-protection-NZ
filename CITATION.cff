@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Seismic-hazard-consistent reliability of fire protection systems in New Zealand buildings (prototype)"
+version: "0.1.0"
+date-released: "2026-11-29"
+license: MIT
+repository-code: "https://github.com/payam-asa/Seismic-fire-protection-NZ"
+authors:
+  - family-names: "Asadinia"
+    given-names: "Payam"
+    orcid: "https://orcid.org/0009-0002-3953-6104"
+keywords:
+  - earthquake engineering
+  - fire protection
+  - seismic hazard
+  - fragility
+  - New Zealand
