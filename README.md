@@ -66,6 +66,8 @@ pip install -r requirements.txt
 python run_analysis.py
 ```
 
+Or open **`run_analysis.ipynb`** in Jupyter and choose *Kernel → Restart & Run All*; change assumptions in its *Parameters* cell.
+
 Outputs are written to `outputs/` (`results.csv`, `sensitivity.csv`, `fig_fpsr_summary.png`). Runs in a few seconds.
 
 ## Repository structure
@@ -73,6 +75,7 @@ Outputs are written to `outputs/` (`results.csv`, `sensitivity.csv`, `fig_fpsr_s
 ```
 fpsr.py               core functions: hazard loading, fragilities, drift model, risk integral
 run_analysis.py       runs the three-city, two-site, two-building case study
+run_analysis.ipynb    the same analysis as a Jupyter notebook
 data/nshm2022/        NSHM 2022 hazard curves and UHS (see data/README.md)
 outputs/              results, sensitivity table and summary figure
 ```
