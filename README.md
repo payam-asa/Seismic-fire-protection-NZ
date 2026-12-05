@@ -1,5 +1,7 @@
 # Seismic-hazard-consistent reliability of fire protection systems in New Zealand buildings
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24866823.svg)](https://doi.org/10.5281/zenodo.24866823)
+
 **Prototype code (v0.2, November 2026)** · Payam Asadinia · ORCID [0009-0002-3953-6104](https://orcid.org/0009-0002-3953-6104)
 
 This repository holds a small, transparent Python prototype that links **site-specific seismic hazard** (NZ NSHM 2022) to the **probability that fire protection systems are impaired by an earthquake**. It accompanies a PhD concept note prepared for the University of Canterbury.
@@ -102,7 +104,11 @@ outputs/              results, sensitivity table and summary figure
 
 ## Citation
 
-If you use this code, please cite it using [`CITATION.cff`](CITATION.cff).
+If you use this code, please cite the archived release on Zenodo:
+
+Asadinia, P. (2026). *Seismic-hazard-consistent reliability of fire protection systems in New Zealand buildings (prototype)* (Version v0.2.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24866824
+
+To cite all versions, use the concept DOI [10.5281/zenodo.24866823](https://doi.org/10.5281/zenodo.24866823), which always resolves to the latest release. Citation metadata is also in [`CITATION.cff`](CITATION.cff).
 
 ## Licence
 

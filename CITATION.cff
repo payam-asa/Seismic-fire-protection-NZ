@@ -3,6 +3,7 @@ message: "If you use this software, please cite it as below."
 title: "Seismic-hazard-consistent reliability of fire protection systems in New Zealand buildings (prototype)"
 type: software
 version: "0.2.0"
+doi: "10.5281/zenodo.24866823"
 date-released: "2026-12-05"
 license: MIT
 repository-code: "https://github.com/payam-asa/Seismic-fire-protection-NZ"
