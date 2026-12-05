@@ -1,17 +1,28 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "Seismic-hazard-consistent reliability of fire protection systems in New Zealand buildings (prototype)"
+type: software
 version: "0.2.0"
-date-released: "2026-11-29"
+date-released: "2026-12-05"
 license: MIT
 repository-code: "https://github.com/payam-asa/Seismic-fire-protection-NZ"
 authors:
   - family-names: "Asadinia"
     given-names: "Payam"
     orcid: "https://orcid.org/0009-0002-3953-6104"
+abstract: >-
+  Research prototype that combines New Zealand National Seismic Hazard
+  Model 2022 (v1.0.4) hazard curves with component fragility functions
+  to estimate the probability that earthquake shaking impairs active
+  (sprinkler tank and piping) and passive (fire-rated wall) fire
+  protection in a generic 5-storey building in Auckland, Christchurch
+  and Wellington, for Vs30 = 250 and 400 m/s. Screening-level research
+  code; not peer reviewed and not for design use.
 keywords:
   - earthquake engineering
   - fire protection
+  - sprinkler systems
   - seismic hazard
   - fragility
+  - NSHM 2022
   - New Zealand
